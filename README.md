@@ -65,8 +65,8 @@ Each test resets the in-memory items to the three samples, so they can run in an
   ```
   ./gradlew connectedDebugAndroidTest
   ```
-  The report is in `app/build/reports/androidTests/connected/debug/index.html`. Gradle installs the app and the
-  test app, runs the tests and uninstalls both at the end.
+  The HTML report (`index.html`) is under `app/build/reports/androidTests/connected/`. Gradle installs the
+  app and the test app, runs the tests and uninstalls both at the end.
 
 ## Submission
 Public repo, tag `a2` on the submitted commit, link on the course Moodle. See [AI_DECLARATION.md](AI_DECLARATION.md).
