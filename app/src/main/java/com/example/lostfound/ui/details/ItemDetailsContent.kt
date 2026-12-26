@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,6 +34,7 @@ import com.example.lostfound.data.LostItem
 import com.example.lostfound.data.SampleItems
 import com.example.lostfound.ui.common.BackTopAppBar
 import com.example.lostfound.ui.common.ItemPicture
+import com.example.lostfound.ui.common.TestTags
 import com.example.lostfound.ui.theme.LostFoundTheme
 
 /** Screen 3, Item details. Stateless: shows [item]; the edit button goes out through [onEdit]. */
@@ -74,7 +76,9 @@ fun ItemDetailsContent(
                 text = item.title,
                 style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 16.dp),
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .testTag(TestTags.DETAILS_TITLE),
             )
             ReturnedChip(item.isReturned)
             Column(Modifier.padding(top = 8.dp)) {
@@ -108,6 +112,7 @@ private fun ReturnedChip(isReturned: Boolean) {
             disabledLeadingIconContentColor = MaterialTheme.colorScheme.onSurface,
         ),
         border = null,
+        modifier = Modifier.testTag(TestTags.DETAILS_STATUS),
     )
 }
 

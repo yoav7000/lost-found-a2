@@ -49,6 +49,14 @@ class ItemRepository(initial: List<ItemFields> = emptyList()) {
         setReturned(key, !item.isReturned)
     }
 
+    /**
+     * Replaces every item with [fields], in order, as if the app had just started. New keys continue from the
+     * last one, so a key is still never reused. Used by the instrumented tests, which share [shared].
+     */
+    fun reset(fields: List<ItemFields>) {
+        _items.value = fields.map { it.toItem(nextKey++) }
+    }
+
     private fun ItemFields.toItem(key: Long) = LostItem(
         key = key,
         id = id.trim(),

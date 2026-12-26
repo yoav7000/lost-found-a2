@@ -124,4 +124,18 @@ class ItemRepositoryTest {
         assertTrue(before !== after)
         assertFalse(before[0].isReturned) // the old list is not changed in place
     }
+
+    @Test
+    fun resetRestoresTheGivenItemsWithNewKeys() {
+        val oldKeys = repository.items.value.map { it.key }.toSet()
+        repository.delete(repository.items.value[0].key)
+        repository.add(ItemFields("Keys", "LF-2000"))
+
+        repository.reset(SampleItems.fields)
+
+        val items = repository.items.value
+        assertEquals(listOf("LF-1001", "LF-1002", "LF-1003"), items.map { it.id })
+        assertEquals(SampleItems.fields, items.map { it.toFields() })
+        assertTrue(items.none { it.key in oldKeys }) // keys are still never reused
+    }
 }

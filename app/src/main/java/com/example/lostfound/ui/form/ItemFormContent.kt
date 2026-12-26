@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
@@ -47,6 +48,7 @@ import com.example.lostfound.data.SampleItems
 import com.example.lostfound.data.toFields
 import com.example.lostfound.ui.common.BackTopAppBar
 import com.example.lostfound.ui.common.ItemPicture
+import com.example.lostfound.ui.common.TestTags
 import com.example.lostfound.ui.theme.LostFoundTheme
 
 /** Keeps the form's text across rotation and process death (an [ItemFields] is not a Bundle type). */
@@ -101,6 +103,7 @@ fun ItemFormContent(
                 value = fields.title,
                 onValueChange = { onFieldsChange(fields.copy(title = it)) },
                 label = stringResource(R.string.field_title),
+                testTag = TestTags.FIELD_TITLE,
                 error = errors.title,
                 capitalization = KeyboardCapitalization.Sentences,
             )
@@ -108,6 +111,7 @@ fun ItemFormContent(
                 value = fields.id,
                 onValueChange = { onFieldsChange(fields.copy(id = it)) },
                 label = stringResource(R.string.field_id),
+                testTag = TestTags.FIELD_ID,
                 error = errors.id,
                 capitalization = KeyboardCapitalization.Characters,
             )
@@ -115,12 +119,14 @@ fun ItemFormContent(
                 value = fields.phone,
                 onValueChange = { onFieldsChange(fields.copy(phone = it)) },
                 label = stringResource(R.string.field_phone),
+                testTag = TestTags.FIELD_PHONE,
                 keyboardType = KeyboardType.Phone,
             )
             FormField(
                 value = fields.location,
                 onValueChange = { onFieldsChange(fields.copy(location = it)) },
                 label = stringResource(R.string.field_location),
+                testTag = TestTags.FIELD_LOCATION,
                 capitalization = KeyboardCapitalization.Sentences,
                 imeAction = ImeAction.Done,
             )
@@ -129,6 +135,7 @@ fun ItemFormContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
+                        .testTag(TestTags.FIELD_RETURNED)
                         .toggleable(
                             value = fields.isReturned,
                             role = Role.Checkbox,
@@ -164,6 +171,7 @@ private fun FormField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,
+    testTag: String,
     error: FieldError? = null,
     capitalization: KeyboardCapitalization = KeyboardCapitalization.None,
     keyboardType: KeyboardType = KeyboardType.Text,
@@ -185,7 +193,9 @@ private fun FormField(
             keyboardType = keyboardType,
             imeAction = imeAction,
         ),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(testTag),
     )
 }
 

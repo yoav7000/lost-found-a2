@@ -29,6 +29,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -40,6 +41,7 @@ import com.example.lostfound.R
 import com.example.lostfound.data.LostItem
 import com.example.lostfound.data.SampleItems
 import com.example.lostfound.ui.common.ItemPicture
+import com.example.lostfound.ui.common.TestTags
 import com.example.lostfound.ui.theme.LostFoundTheme
 
 /**
@@ -110,12 +112,21 @@ private fun ItemRow(
     onClick: () -> Unit,
     onReturnedChange: (Boolean) -> Unit,
 ) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(TestTags.ITEM_ROW),
+    ) {
         Row(
             modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            ItemPicture(Modifier.size(56.dp))
+            ItemPicture(
+                Modifier
+                    .size(56.dp)
+                    .testTag(TestTags.LIST_PICTURE),
+            )
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Text(
