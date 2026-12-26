@@ -50,6 +50,23 @@ Also: Material 3 theme in light and dark (`ui/theme/`), strings in English and H
 - `app/src/test/.../screenshots/ScreenshotTest.kt`: Paparazzi renders of each screen, light and dark.
 - GitHub Actions (`.github/workflows/android.yml`) runs `assembleDebug` and `testDebugUnitTest` on every push
   and pull request, and publishes the screenshots to the `screenshots` branch on pushes to `main`.
+- `app/src/androidTest/.../LostFoundFlowTest.kt`: instrumented UI tests that start at the list and tap through
+  the real Intents between the four Activities: the list rows, the returned checkbox, details, adding an item,
+  title and id validation, editing every field (the id too), delete, and back navigation.
+- GitHub Actions (`.github/workflows/emulator.yml`) runs those UI tests on an API 34 emulator on every push to
+  `main` and keeps the test report and a few screenshots of the running app as the `emulator-ui-tests` artifact.
+
+### Run the UI tests yourself
+The UI tests need a running emulator or a phone with USB debugging on (Android 8.0, API 26, or newer).
+Each test resets the in-memory items to the three samples, so they can run in any order.
+- **Android Studio:** open `app/src/androidTest/java/com/example/lostfound/LostFoundFlowTest.kt`, pick the
+  emulator or phone in the device list, and press the green ▶ next to the class (all tests) or a test.
+- **Terminal:** with one device connected (`adb devices` lists it), run
+  ```
+  ./gradlew connectedDebugAndroidTest
+  ```
+  The report is in `app/build/reports/androidTests/connected/debug/index.html`. Gradle installs the app and the
+  test app, runs the tests and uninstalls both at the end.
 
 ## Submission
 Public repo, tag `a2` on the submitted commit, link on the course Moodle. See [AI_DECLARATION.md](AI_DECLARATION.md).
