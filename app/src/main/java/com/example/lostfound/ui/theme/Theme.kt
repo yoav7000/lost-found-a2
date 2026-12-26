@@ -22,6 +22,14 @@ private val LightColors = lightColorScheme(
     surfaceVariant = NeutralVariant90,
     onSurfaceVariant = NeutralVariant30,
     outline = NeutralVariant50,
+    outlineVariant = NeutralVariant80,
+    surfaceDim = SurfaceDimLight,
+    surfaceBright = Neutral99,
+    surfaceContainerLowest = SurfaceLowestLight,
+    surfaceContainerLow = SurfaceLowLight,
+    surfaceContainer = SurfaceContainerLight,
+    surfaceContainerHigh = SurfaceHighLight,
+    surfaceContainerHighest = SurfaceHighestLight,
 )
 
 private val DarkColors = darkColorScheme(
@@ -40,6 +48,14 @@ private val DarkColors = darkColorScheme(
     surfaceVariant = NeutralVariant30,
     onSurfaceVariant = NeutralVariant80,
     outline = NeutralVariant50,
+    outlineVariant = NeutralVariant30,
+    surfaceDim = Neutral10,
+    surfaceBright = SurfaceBrightDark,
+    surfaceContainerLowest = SurfaceLowestDark,
+    surfaceContainerLow = SurfaceLowDark,
+    surfaceContainer = SurfaceContainerDark,
+    surfaceContainerHigh = SurfaceHighDark,
+    surfaceContainerHighest = SurfaceHighestDark,
 )
 
 /** The app's Material 3 theme, light and dark. Dynamic colour is off so the app looks the same everywhere. */
