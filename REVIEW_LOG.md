@@ -56,7 +56,7 @@ Only real mistakes are listed. The agent had no emulator, so it checked its work
 - **Rule:** check a translation on a device or emulator, not only by reading the strings file.
 
 ## For the students
-The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 and 4
+The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 to 5
 in a later AI review. Add your own findings below from reviewing the code and running the app on the emulator or a phone
 (for example: the Intent flow between the four Activities, the returned checkbox staying in sync between
 list and details, back behaviour, rotation on the forms, Hebrew, dark mode, TalkBack).
