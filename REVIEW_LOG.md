@@ -29,9 +29,28 @@ Only real mistakes are listed. The agent had no emulator, so it checked its work
 - **Rule:** pick container colours by looking at them on a real screen (preview or screenshot), not only from
   the tonal palette's numbers.
 
+## 3 · An id error on an item that was just saved
+- **Generated:** `NewItemActivity` worked out the form's errors from the live list on every redraw:
+  `if (showErrors) validate(fields, items)`.
+- **Why wrong:** after one rejected Save, `showErrors` stays true. The next, successful Save adds the item to
+  that list, so the form (still visible while the screen closes) finds its own id there and can show "Another
+  item already uses this id" although the item was saved.
+- **Found by:** an AI code review of the finished app, following Save line by line. Not seen on a device.
+- **Fix:** commit `ad9ad68` sets `showErrors = false` before `repository.add(fields)`.
+- **Rule:** when a check reads live data, ask what it says right after our own change to that data.
+
+## 4 · TalkBack text says "Returned" on every row
+- **Generated:** the small "Returned" caption under each checkbox was an ordinary `Text` inside a clickable card.
+- **Why wrong:** a clickable card joins the texts inside it into one spoken description, so an item that is not
+  returned is also read out as "Returned".
+- **Found by:** the same AI code review, reading `ItemRow` for accessibility. Not yet tried with TalkBack.
+- **Fix:** commit `ad9ad68` hides the caption from TalkBack (`clearAndSetSemantics {}`); the checkbox has its own
+  description and state. `LostFoundFlowTest` now checks the row's text.
+- **Rule:** inside a clickable card, check what all the texts say when they are read as one sentence.
+
 ## For the students
-The brief asks for **at least 3** things the agent got wrong. The two above are all the agent found in its own
-build. Add your own findings below from reviewing the code and running the app on the emulator or a phone
+The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 and 4
+in a later AI review. Add your own findings below from reviewing the code and running the app on the emulator or a phone
 (for example: the Intent flow between the four Activities, the returned checkbox staying in sync between
 list and details, back behaviour, rotation on the forms, Hebrew, dark mode, TalkBack).
 
