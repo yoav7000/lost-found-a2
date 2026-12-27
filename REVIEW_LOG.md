@@ -48,6 +48,13 @@ Only real mistakes are listed. The agent had no emulator, so it checked its work
   description and state. `LostFoundFlowTest` now checks the row's text.
 - **Rule:** inside a clickable card, check what all the texts say when they are read as one sentence.
 
+## 5 · The Hebrew text never showed
+- **Generated:** the Hebrew strings in `res/values-he/`.
+- **Why wrong:** Android looks Hebrew up under its old code, `iw`. The layout turned right to left, but every text stayed in English.
+- **Found by:** a later AI review that ran the app: proven on the emulator with the A1 app, which had the same folder.
+- **Fix:** the folder is now `res/values-iw/`; `HebrewStringsTest` asks for a Hebrew string the way a Hebrew phone does.
+- **Rule:** check a translation on a device or emulator, not only by reading the strings file.
+
 ## For the students
 The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 and 4
 in a later AI review. Add your own findings below from reviewing the code and running the app on the emulator or a phone

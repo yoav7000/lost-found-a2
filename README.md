@@ -43,7 +43,7 @@ The app starts with three sample items. Everything you add is gone when the app 
 | "Make sure the data is updated correctly" | Items are identified by an internal key that never changes, so editing the visible id keeps the same item. Title and id are required and an id cannot be used twice (`data/ItemValidation.kt`) |
 
 Also: Material 3 theme in light and dark (`ui/theme/`), strings in English and Hebrew (`res/values`,
-`res/values-he`), form text survives rotation.
+`res/values-iw`), form text survives rotation.
 
 ## Tests and CI
 - `app/src/test/.../data/`: unit tests for the repository (add, update, delete, toggle, keys) and validation.
