@@ -53,8 +53,8 @@ Also: Material 3 theme in light and dark (`ui/theme/`), strings in English and H
 - `app/src/androidTest/.../LostFoundFlowTest.kt`: instrumented UI tests that start at the list and tap through
   the real Intents between the four Activities: the list rows, the returned checkbox, details, adding an item,
   title and id validation, editing every field (the id too), delete, and back navigation.
-- GitHub Actions (`.github/workflows/emulator.yml`) runs those UI tests on an API 34 emulator on every push to
-  `main` and keeps the test report and a few screenshots of the running app as the `emulator-ui-tests` artifact.
+- The UI tests run on your own emulator or phone (see below). They passed 8 of 8 on an API 34 emulator in
+  GitHub Actions before that emulator job was removed from the repo.
 
 ### Run the UI tests yourself
 The UI tests need a running emulator or a phone with USB debugging on (Android 8.0, API 26, or newer).
