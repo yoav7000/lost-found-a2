@@ -55,8 +55,17 @@ Only real mistakes are listed. The agent had no emulator, so it checked its work
 - **Fix:** the folder is now `res/values-iw/`; `HebrewStringsTest` asks for a Hebrew string the way a Hebrew phone does.
 - **Rule:** check a translation on a device or emulator, not only by reading the strings file.
 
+## 6 · The UI tests could not run on a new emulator
+- **Generated:** Espresso 3.6.1 in `gradle/libs.versions.toml`.
+- **Why wrong:** it calls an Android method that is gone in API 37, so all 8 `LostFoundFlowTest` tests failed before
+  the app was even checked. They had passed on API 34.
+- **Found by:** an AI review that ran the tests in Android Studio on an API 37 emulator (`NoSuchMethodException:
+  InputManager.getInstance`).
+- **Fix:** Espresso 3.7.0, with the matching test runner 1.7.0 and ext-junit 1.3.0.
+- **Rule:** run the UI tests on the emulator you will demo on, not only on an older one.
+
 ## For the students
-The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 to 5
+The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 to 6
 in a later AI review. Add your own findings below from reviewing the code and running the app on the emulator or a phone
 (for example: the Intent flow between the four Activities, the returned checkbox staying in sync between
 list and details, back behaviour, rotation on the forms, Hebrew, dark mode, TalkBack).
