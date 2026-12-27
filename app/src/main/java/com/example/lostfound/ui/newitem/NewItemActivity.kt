@@ -54,6 +54,8 @@ private fun NewItemScreen(repository: ItemRepository, onDone: () -> Unit) {
         onFieldsChange = { fields = it },
         onSave = {
             if (validate(fields, repository.items.value).isValid) {
+                // The new item is now in the list, so checking this form again would say its own id is taken.
+                showErrors = false
                 repository.add(fields)
                 onDone()
             } else {

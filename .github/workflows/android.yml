@@ -29,6 +29,10 @@ jobs:
       - name: Unit tests
         run: ./gradlew testDebugUnitTest
 
+      # The UI tests run on our own emulator; here CI only checks that they still compile.
+      - name: Compile the UI tests
+        run: ./gradlew assembleDebugAndroidTest
+
       - name: Test totals
         if: always()
         run: |
