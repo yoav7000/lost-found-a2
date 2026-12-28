@@ -30,7 +30,7 @@ Rules for the coding agent in this repo. Read SPEC.md first; it is the source of
 
 ## UI rules
 - Colours and type from `MaterialTheme` only; `Color(0x…)` only in `ui/theme/Color.kt`.
-- Every user-facing string in `res/values/strings.xml` with its Hebrew in `res/values-he/strings.xml`.
+- Every user-facing string in `res/values/strings.xml` with its Hebrew in `res/values-iw/strings.xml`.
 - `start`/`end`, never `left`/`right`. Touch targets at least 48 dp.
 - `LazyColumn` items get `key = { it.key }`.
 - Form text survives rotation (`rememberSaveable`).

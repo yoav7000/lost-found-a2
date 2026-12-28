@@ -13,7 +13,9 @@ and [REVIEW_LOG.md](REVIEW_LOG.md) for what was caught in review.
 ▶ **Screen recording:** [1–3 minute demo](ADD-LINK-HERE) <!-- Students: replace ADD-LINK-HERE with the link to your recording (not the video file). -->
 
 ## Requirements
-- Android Studio (current stable) with JDK 17 (the one bundled with Android Studio is fine).
+- Android Studio (current stable). Gradle 8.11.1 needs JDK 17 to 23. Newer Android Studio versions bundle JDK 25, and
+  the first sync then fails with "Incompatible Gradle JVM version". Choose a JDK 17 or 21 in **Settings › Build,
+  Execution, Deployment › Build Tools › Gradle › Gradle JDK** and sync again.
 - An emulator or phone on **Android 8.0 (API 26) or newer**.
 
 ## Run it
@@ -43,7 +45,7 @@ The app starts with three sample items. Everything you add is gone when the app 
 | "Make sure the data is updated correctly" | Items are identified by an internal key that never changes, so editing the visible id keeps the same item. Title and id are required and an id cannot be used twice (`data/ItemValidation.kt`) |
 
 Also: Material 3 theme in light and dark (`ui/theme/`), strings in English and Hebrew (`res/values`,
-`res/values-he`), form text survives rotation.
+`res/values-iw`), form text survives rotation.
 
 ## Tests and CI
 - `app/src/test/.../data/`: unit tests for the repository (add, update, delete, toggle, keys) and validation.

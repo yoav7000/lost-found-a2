@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -132,7 +133,7 @@ private fun ItemRow(
                 Text(
                     text = item.title,
                     style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
@@ -154,6 +155,9 @@ private fun ItemRow(
                     text = stringResource(R.string.returned),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    // For the eye only: the card would read it out as "Returned" for every item. The checkbox
+                    // has its own description and says whether it is ticked.
+                    modifier = Modifier.clearAndSetSemantics {},
                 )
             }
         }

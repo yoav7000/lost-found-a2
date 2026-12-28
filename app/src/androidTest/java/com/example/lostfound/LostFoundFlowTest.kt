@@ -3,6 +3,7 @@ package com.example.lostfound
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -76,6 +77,8 @@ class LostFoundFlowTest {
         compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTag(TestTags.ITEM_ROW).fetchSemanticsNodes().size == 3 }
         for (item in repository.items.value) {
             row(item).assertIsDisplayed()
+            // TalkBack reads the row's texts: "Returned" must not be one of them, whatever the status is.
+            row(item).assert(!hasText(str(R.string.returned)))
             compose.onNode(
                 hasTestTag(TestTags.LIST_PICTURE) and hasAnySibling(hasText(item.title)),
                 useUnmergedTree = true,
