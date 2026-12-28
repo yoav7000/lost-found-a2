@@ -64,8 +64,16 @@ Only real mistakes are listed. The agent had no emulator, so it checked its work
 - **Fix:** Espresso 3.7.0, with the matching test runner 1.7.0 and ext-junit 1.3.0.
 - **Rule:** run the UI tests on the emulator you will demo on, not only on an older one.
 
+## 7 · An empty strip above the keyboard
+- **Generated:** `.padding(padding).imePadding()` on the form's `Column` in `ItemFormContent`.
+- **Why wrong:** the Scaffold's padding already holds the navigation bar's height, and the keyboard's height includes it
+  too. It was counted twice, which left an empty strip above the keyboard that cut off the Save button.
+- **Found by:** an AI review, in the code and then on the emulator with the keyboard open.
+- **Fix:** `.consumeWindowInsets(padding)` between the two.
+- **Rule:** look at every form with the keyboard open.
+
 ## For the students
-The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 to 6
+The brief asks for **at least 3** things the agent got wrong. Entries 1 and 2 were found while building, 3 to 7
 in a later AI review. Add your own findings below from reviewing the code and running the app on the emulator or a phone
 (for example: the Intent flow between the four Activities, the returned checkbox staying in sync between
 list and details, back behaviour, rotation on the forms, Hebrew, dark mode, TalkBack).
